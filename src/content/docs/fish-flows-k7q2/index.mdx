@@ -1,0 +1,43 @@
+---
+title: "Flows course: start here"
+description: "Learn n8n-style automation on Windmill, from zero to a scheduled flow."
+pagefind: false
+head:
+  - tag: meta
+    attrs: { name: robots, content: "noindex, nofollow" }
+prev: false
+next: { link: /fish-flows-k7q2/1-tour/, label: "1. Tour" }
+---
+
+Windmill works like n8n: you snap prebuilt nodes into a flow, wire their outputs together, and put it on a schedule. Learn it here and n8n will feel familiar.
+
+**By the end** you will have one flow that gathers folders from all over your Google Drive into one `Central` folder, every night, without you.
+
+## Words you'll see
+
+| n8n | Windmill |
+|---|---|
+| Workflow | **Flow** |
+| Node | **Step** (it runs a script) |
+| Prebuilt node | **Workspace script**, e.g. `f/common/rclone` |
+| Code node | **Inline script** |
+| Credentials | **Variables** (secret) and **Resources** |
+| Expression `{{ $json.x }}` | `results.a.x` |
+| Schedule Trigger | **Schedule** |
+| Executions | **Runs** |
+| Loop Over Items | **For loop** |
+| IF | **Branch** |
+
+One real difference: an n8n node passes a list of items along, but a Windmill step returns **one value**. If you want items, return a list and loop over it.
+
+## Lessons
+
+1. [Tour](1-tour/): log in and find your way around
+2. [Credentials](2-credentials/): connect Google Drive once
+3. [First flow](3-first-flow/): one step, one run
+4. [Chain steps](4-chain/): hand one step's output to the next
+5. [Loop and branch](5-loop/): many folders, skip the empty ones
+6. [Go live](6-go-live/): real run, schedule, errors
+7. [Bonus: Claude](7-claude/): let your Claude Pro help build things
+
+Each lesson takes about 15 minutes. Do them in order.
