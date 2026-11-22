@@ -1,6 +1,6 @@
 ---
 title: "1. Tour"
-description: "Log in to Windmill and find your way around."
+description: "Find your way around Windmill."
 pagefind: false
 head:
   - tag: meta
@@ -9,30 +9,36 @@ prev: { link: /fish-flows-k7q2/, label: "Start" }
 next: { link: /fish-flows-k7q2/2-credentials/, label: "2. Credentials" }
 ---
 
+## Do
+
 1. Open **<https://flow.eggnet.dev>** and sign in.
-2. Top left, check that the workspace says **fish**. Everything you build lives there.
-3. Look at the left menu:
-   - **Home**: your scripts, flows and apps.
-   - **Runs**: every run, its inputs, output and logs. This is your undo history for mistakes.
-   - **Variables** and **Resources**: where secrets live.
-   - **Schedules**: what runs when.
-4. On **Home**, open `f/common/rclone`. This is your prebuilt node.
+2. Top left, check that the workspace says **fish**. A workspace is your own room: what you build here, only you see.
+3. Click through the left menu once:
+   - **Home**: everything you've built.
+   - **Runs**: the diary of every attempt, with what went in, what came out, and any error.
+   - **Variables**: the drawer for passwords.
+   - **Schedules**: the oven timers.
+4. On **Home**, open `f/common/rclone`. This is the ready-made appliance you'll use all course.
 
-## The rclone node
+## What the rclone appliance does
 
-[rclone](https://rclone.org) copies files between cloud storage services. The node runs one rclone command and gives back the result.
+[rclone](https://rclone.org) moves files between cloud storage services, like a removal van for Google Drive. This script runs one rclone **command** per step:
 
-| Input | Meaning |
-|---|---|
-| `rclone_conf` | your Google login (lesson 2) |
-| `command` | `lsjson`, `lsd`, `size` read only. `copy`, `sync`, `move`, `delete` write. |
-| `source` | where from, e.g. `gdrive:Receipts` |
-| `dest` | where to, e.g. `gdrive:Central/Receipts` |
-| `dry_run` | **on by default.** Write commands only *pretend*, until you switch it off. |
-| `extra_flags` | extra rclone flags, e.g. `--drive-shared-with-me` |
+| `command` | What it does | Changes anything? |
+|---|---|---|
+| `lsd` | lists the folders | no |
+| `lsjson` | lists everything, in a format the next step can read | no |
+| `copy` | copies files from `source` to `dest` | yes, adds files |
+| `sync` | makes `dest` an exact mirror of `source` | **yes, deletes files** |
 
-The output always has `ok` (true/false), and `json` for `lsjson`, `size` and `about`, or `stdout`/`stderr` text for everything else.
+Paths look like `gdrive:Receipts`, meaning *"in the Drive I named `gdrive`, the folder `Receipts`"*.
 
-:::tip
-Use `copy`, not `sync`. `sync` deletes anything in the destination that isn't in the source.
+**Safety catch:** the `dry_run` box is on by default. With it on, `copy` only *tells you* what it would copy and touches nothing. You switch it off in lesson 6, once you trust the flow.
+
+:::note[In n8n]
+The same screens exist: **Workflows** (Home), **Executions** (Runs), **Credentials** (Variables). n8n has no rclone node. You'd use its **Google Drive** node, or run rclone with the **Execute Command** node.
 :::
+
+## You should now know
+
+Where Home, Runs and Variables are, and that `dry_run` is your safety catch.

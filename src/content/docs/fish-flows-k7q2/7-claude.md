@@ -1,6 +1,6 @@
 ---
 title: "7. Bonus: Claude"
-description: "Connect your Claude Pro to Windmill so it can build and run flows with you."
+description: "Connect your Claude Pro so it can build and run flows with you."
 pagefind: false
 head:
   - tag: meta
@@ -9,35 +9,38 @@ prev: { link: /fish-flows-k7q2/6-go-live/, label: "6. Go live" }
 next: false
 ---
 
-Windmill has a built-in **MCP server**. MCP lets Claude use an app's tools directly: it can read your flows, start runs, read their results, and draft new scripts and flows.
+**Why:** Claude can't see your Windmill on its own. **MCP** is a plug that lets Claude use an app's buttons for you. Through it, Claude can read your flows, start runs, read the results, and draft new steps. It's like giving a helper a guest pass to your kitchen.
 
-## Option A: claude.ai connector (easiest)
+## Plug it in (claude.ai)
 
-1. In Claude, open **Settings → Connectors → Add custom connector**.
-2. Name: `Windmill`. URL: `https://flow.eggnet.dev/api/mcp`
-3. Click connect. A Windmill sign-in opens. Choose workspace **fish** and an access level:
-   - **Read and run** to start with: Claude can look at things and run them, but can't change them.
-   - **Build and run** once you're comfortable: Claude can write drafts and deploy them.
-4. In a chat, turn the connector on (the tools menu) and ask something, for example:
-   - "List my Windmill flows and explain what `f/common/collect` does."
-   - "Run `f/common/collect` with dry_run on and tell me what it would copy."
-   - "Add a step to `f/common/collect` that emails me a summary. Show me the draft before deploying."
+1. In Claude: **Settings → Connectors → Add custom connector**.
+2. Name: `Windmill`. URL:
+   ```
+   https://flow.eggnet.dev/api/mcp
+   ```
+3. Click **Connect**. A Windmill page opens. Sign in, pick workspace **fish**, and pick how much Claude may do:
+   - **Read and run**: Claude can look at things and press "run", but can't change anything. **Start here.**
+   - **Build and run**: Claude can also write and save changes. Switch to this once you trust it.
+4. In a new chat, open the tools menu and make sure **Windmill** is on.
 
-If the sign-in fails, use a token instead. In Windmill, open **Account settings → Build and run from your AI client**, expand **Use a token instead of signing in**, then click **Generate URL with token**. Paste that URL as the connector URL.
+**Sign-in page fails?** Use a key instead. In Windmill, open **Account settings → Build and run from your AI client**, expand **Use a token instead of signing in**, and click **Generate URL with token**. Paste that whole URL as the connector URL in step 2.
 
-## Option B: Claude Code (included with Pro)
+## Things to ask
 
-Claude Code runs in a terminal on your own computer:
+- *"List my Windmill flows and explain `f/common/collect` in plain words."*
+- *"Run `f/common/collect` as a rehearsal and tell me what it would copy."*
+- *"Last night's run failed. Read it and tell me why."*
+- *"Add a step that emails me a summary. Show me what you'll change before saving."*
 
-```bash
-claude mcp add --transport http windmill https://flow.eggnet.dev/api/mcp
-```
+Claude is also a good n8n tutor: *"How would I build this same flow in n8n?"*
 
-Then type `/mcp`, pick `windmill`, and choose **Authenticate**.
+## House rules
 
-## Ground rules
+- Claude acts **as you**. Whatever it saves or runs, you did. Read what it proposes before saying yes.
+- Ask it to keep **dry_run on** while testing.
+- Never paste your Drive key into the chat. Claude uses it through the variable and never needs to see it.
+- A token URL is a password. If it leaks, delete it in Windmill **Account settings**.
 
-- Claude acts **as you**. Whatever it deploys or runs is yours. Read its draft before you say "deploy".
-- Keep `dry_run` on when Claude tests copies.
-- Never paste your `rclone_conf` into a chat. Claude uses it through the variable and never needs to see it.
-- A token URL works like a password. If one leaks, delete it in Account settings.
+:::note[In n8n]
+n8n has an MCP plug too: the **MCP Server Trigger** node turns a workflow into a tool Claude can call. The guest-pass idea is the same.
+:::

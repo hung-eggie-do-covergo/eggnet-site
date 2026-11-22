@@ -1,6 +1,6 @@
 ---
 title: "Flows course: start here"
-description: "Learn n8n-style automation on Windmill, from zero to a scheduled flow."
+description: "Learn automation on Windmill, and n8n along the way."
 pagefind: false
 head:
   - tag: meta
@@ -9,35 +9,36 @@ prev: false
 next: { link: /fish-flows-k7q2/1-tour/, label: "1. Tour" }
 ---
 
-Windmill works like n8n: you snap prebuilt nodes into a flow, wire their outputs together, and put it on a schedule. Learn it here and n8n will feel familiar.
+Automation means teaching a computer a chore once, so it does it for you from then on. In this course you'll build one real chore: **every night, gather folders from all over your Google Drive into one folder called `Central`**.
 
-**By the end** you will have one flow that gathers folders from all over your Google Drive into one `Central` folder, every night, without you.
+You'll build it in **Windmill**, which we run at home. It works almost exactly like **n8n**, so every lesson has an **In n8n** box showing the same idea there. When you finish, you'll know both.
 
-## Words you'll see
+## The idea in one picture: a recipe
 
-| n8n | Windmill |
-|---|---|
-| Workflow | **Flow** |
-| Node | **Step** (it runs a script) |
-| Prebuilt node | **Workspace script**, e.g. `f/common/rclone` |
-| Code node | **Inline script** |
-| Credentials | **Variables** (secret) and **Resources** |
-| Expression `{{ $json.x }}` | `results.a.x` |
-| Schedule Trigger | **Schedule** |
-| Executions | **Runs** |
-| Loop Over Items | **For loop** |
-| IF | **Branch** |
+| Kitchen | Automation | Windmill word | n8n word |
+|---|---|---|---|
+| The recipe | the whole chore, start to finish | **Flow** | Workflow |
+| One line of the recipe ("chop onions") | one action | **Step** | Node |
+| An appliance you didn't build (blender) | a ready-made action | **Workspace script** | Built-in node |
+| Writing your own little trick | a few lines of code | **Inline script** | Code node |
+| Ingredients you hand in | information the chore needs | **Flow inputs** | Trigger data / form fields |
+| The bowl passed to the next line | one step's result, used by the next | **`results.a`** | `{{ $json }}` |
+| Your house key, kept in a drawer | a password the chore uses | **Secret variable** | Credential |
+| An oven timer | "start by itself at 1 am" | **Schedule** | Schedule Trigger |
+| Your cooking diary | the record of every attempt | **Runs** | Executions |
+| "Repeat for each potato" | do the same steps per item | **For loop** | Loop Over Items |
+| "If the milk is sour, skip it" | a decision | **Branch** | IF node |
 
-One real difference: an n8n node passes a list of items along, but a Windmill step returns **one value**. If you want items, return a list and loop over it.
+The one real difference: in n8n, a node hands the next node a *pile of items* and n8n repeats work for each item by itself. A Windmill step hands over **one thing**. To repeat, you add a loop yourself (lesson 5).
 
 ## Lessons
 
-1. [Tour](1-tour/): log in and find your way around
-2. [Credentials](2-credentials/): connect Google Drive once
-3. [First flow](3-first-flow/): one step, one run
-4. [Chain steps](4-chain/): hand one step's output to the next
-5. [Loop and branch](5-loop/): many folders, skip the empty ones
-6. [Go live](6-go-live/): real run, schedule, errors
-7. [Bonus: Claude](7-claude/): let your Claude Pro help build things
+1. [Tour](1-tour/): find your way around (10 min)
+2. [Credentials](2-credentials/): give Windmill your Drive key, once (20 min)
+3. [First flow](3-first-flow/): one step, one run (15 min)
+4. [Chain steps](4-chain/): pass a result to the next step (20 min)
+5. [Loop and branch](5-loop/): many folders, skip the empty ones (20 min)
+6. [Go live](6-go-live/): run it for real, then every night (15 min)
+7. [Bonus: Claude](7-claude/): let your Claude Pro help you build
 
-Each lesson takes about 15 minutes. Do them in order.
+**Stuck?** Every attempt you make shows up in **Runs**, so nothing is lost. Ask Hung, or ask Claude after lesson 7.
