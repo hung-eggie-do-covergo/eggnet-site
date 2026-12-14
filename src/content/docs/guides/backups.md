@@ -49,6 +49,7 @@ Fire and theft take your primary *and* your local backup at once. Beat that with
 
 - The cheapest version: a **second USB drive you rotate** to a family member's house on visits.
 - The automated version: replicate (`zfs send` / PBS) to a **small box offsite** over a VPN, nightly. Offsite backup is the *perfect* job for a slow, remote link — it's sequential and runs overnight.
+- The mutual version: **swap encrypted copies with a friend** who also runs a NAS. Nobody pays a cloud bill, and with a raw encrypted send neither of you can read the other's data. See [Offsite ZFS replication](/guides/offsite-replication/).
 
 :::tip[Seed offsite backups locally]
 The first full backup over a home upload link can take days. Do it locally, then physically move the drive/box offsite and run only incrementals after.

@@ -42,6 +42,7 @@ export default defineConfig({
 					label: 'Reliability',
 					items: [
 						{ label: 'Storage & backups', slug: 'guides/backups' },
+						{ label: 'Offsite ZFS replication', slug: 'guides/offsite-replication' },
 						{ label: 'Disaster recovery', slug: 'guides/disaster-recovery' },
 						{ label: 'Monitoring', slug: 'guides/monitoring' },
 					],
