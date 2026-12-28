@@ -181,44 +181,13 @@ encryption root, carrying your key structure with it.
 
 An unencrypted parent holding encrypted children is normal and correct.
 
-## Transport: a tailnet, and its sharp edges
+## Transport: a tailnet
 
-A mesh VPN is the right transport — no port forwarding, no dynamic DNS. But the identity model has
-traps that produce **silent** failures.
+A mesh VPN is the right transport: no port forwarding, no dynamic DNS. Share your NASes with each other
+over Tailscale and replicate over SSH.
 
-**Tags remove user ownership.** Tagging a device transfers it from you to the tag. So a policy rule
-matching *"devices owned by these users"* will never match your tagged NAS — no error, no warning,
-just no connectivity while you debug ZFS instead of the ACL.
-
-**Shared-in nodes can't be reached by tagged devices.** If your friend shares their machine into your
-tailnet rather than joining it, only *user-owned* devices can reach it — sharing is accepted by a
-user, and a tagged node isn't one. Symptom: your laptop pings fine, your NAS gets 100% loss to the
-same address.
-
-The fix is one of:
-
-- **Untag the NAS** so it's user-owned (then a group containing both of you matches it), or
-- **Have them join your tailnet** with a tag you own, and grant tag → tag.
-
-Groups contain **users**, never machines. For machine-to-machine, use tags on both ends or user
-ownership on both ends — don't mix.
-
-:::caution[Untagged nodes expire]
-Tagged nodes never expire; user-owned ones expire on the default key rotation (often 180 days) and
-**drop off the network**. Your backups stop silently. If you untag, disable key expiry on that node
-immediately.
-:::
-
-Three more, learned the hard way:
-
-- **Re-advertised routes need re-approval.** Any re-auth drops subnet routes until you approve them
-  again. Set an auto-approver for the route so it survives.
-- **Don't enable the VPN's built-in SSH on a containerised daemon.** It hijacks port 22 but can't
-  `setuid` into host accounts, so you get neither its SSH *nor* your real `sshd`. Symptom:
-  `failed to look up local user`.
-- **`down` is persistent.** Bringing the client down writes "don't run" to its saved state; the
-  container then never reports healthy, and restarting doesn't help. Bringing it back up requires
-  restating **every** non-default flag. Prefer the app's own reset toggle over shell commands.
+One trap: a **tagged** NAS can't reach a machine that was shared with you, and it fails with a plain
+timeout. [Link two NASes over Tailscale](/guides/offsite-tailscale/) shows the fix.
 
 ## The gotchas that cost an evening
 
@@ -282,4 +251,4 @@ Then do the real drill: pull a snapshot back, unlock it with your escrowed key, 
 key you exported months ago is the single point of failure for every offsite byte you own — find out
 it works on a Tuesday, not during a fire.
 
-Next: [what to do when it all goes wrong →](/guides/disaster-recovery/)
+Next: [connect the two NASes →](/guides/offsite-tailscale/)

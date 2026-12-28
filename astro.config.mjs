@@ -43,6 +43,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Storage & backups', slug: 'guides/backups' },
 						{ label: 'Offsite ZFS replication', slug: 'guides/offsite-replication' },
+						{ label: 'Link two NASes over Tailscale', slug: 'guides/offsite-tailscale' },
 						{ label: 'Disaster recovery', slug: 'guides/disaster-recovery' },
 						{ label: 'Monitoring', slug: 'guides/monitoring' },
 					],

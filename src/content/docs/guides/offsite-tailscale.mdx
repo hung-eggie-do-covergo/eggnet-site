@@ -1,0 +1,160 @@
+---
+title: Link two NASes over Tailscale
+description: Replicate to a friend's shared NAS while keeping your own NAS tagged, using one small link container.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Flow from '../../../components/Flow.astro';
+
+You and a friend [swap ZFS backups](/guides/offsite-replication/), each on your own tailnet, with your
+NASes shared to each other. It works until you tag your NAS.
+
+## The problem
+
+<Flow
+	title="Only users can accept a share, and a tagged machine has no user."
+	blocked
+	steps={[
+		{ name: 'Your NAS', note: 'tagged', side: 'yours' },
+		{ name: "Friend's NAS", note: 'shared with you' },
+	]}
+	arrows={['no access']}
+/>
+
+Nothing tells you why: your laptop reaches the friend's NAS, and your NAS just times out.
+
+## The fix
+
+Let a small **link** container hold the share. It runs on your NAS as its own Tailscale machine, owned by
+you and **not tagged**. Your NAS keeps its tag.
+
+<Flow
+	title="Your backups going out"
+	steps={[
+		{ name: 'Your NAS', note: 'sends to 127.0.0.1:2222', side: 'yours' },
+		{ name: 'Link', note: 'socat', side: 'yours' },
+		{ name: "Friend's NAS", note: 'port 22' },
+	]}
+	arrows={['local', 'Tailscale']}
+/>
+
+<Flow
+	title="Their backups coming in"
+	steps={[
+		{ name: "Friend's NAS", note: "sends to the link's IP" },
+		{ name: 'Link', note: 'TS_DEST_IP', side: 'yours' },
+		{ name: 'Your NAS', note: 'port 22', side: 'yours' },
+	]}
+	arrows={['Tailscale', 'LAN']}
+/>
+
+SSH still runs end to end between the two NASes. The link only passes encrypted bytes along.
+
+## Set it up
+
+<Steps>
+
+1. **Run the link.** Replace the two addresses: `10.0.0.5` is your NAS on your LAN, and `100.64.0.20` is
+   your friend's NAS on Tailscale.
+
+   ```yaml
+   services:
+     tailscale:
+       image: ghcr.io/tailscale/tailscale:v1.106.6  # or newer
+       restart: unless-stopped
+       cap_add: [NET_ADMIN, NET_RAW]
+       devices: ["/dev/net/tun:/dev/net/tun"]
+       sysctls:
+         net.ipv4.ip_forward: "1"
+       environment:
+         TS_HOSTNAME: backup-link
+         TS_STATE_DIR: /var/lib/tailscale
+         TS_USERSPACE: "false"
+         TS_AUTH_ONCE: "true"
+         TS_DEST_IP: 10.0.0.5         # incoming
+       volumes: ["state:/var/lib/tailscale"]
+       ports: ["127.0.0.1:2222:2222"]  # outgoing
+
+     socat:
+       image: alpine/socat:1.8.1.1
+       restart: unless-stopped
+       network_mode: "service:tailscale"
+       depends_on: [tailscale]
+       entrypoint: ["/bin/sh", "-c"]
+       command:
+         - |
+           socat TCP-LISTEN:2222,fork,reuseaddr TCP:100.64.0.20:22 &
+           while ip link show eth0 >/dev/null 2>&1; do sleep 5; done
+           exit 1
+
+   volumes:
+     state: {}
+   ```
+
+2. **Log it in.** Open the login link from the container's log. Leave the machine untagged, and turn off
+   key expiry, or your backups will stop when the key runs out.
+
+3. **Share the link, not your NAS.** Your friend accepts it and sends their backups to its IP.
+
+4. **Limit your friend to SSH.** `TS_DEST_IP` forwards every port, so your Tailscale policy has to do it.
+   `100.64.0.10` is the link:
+
+   ```json
+   {
+     "src": ["friend@example.com"],
+     "dst": ["100.64.0.10"],
+     "ip":  ["tcp:22"]
+   }
+   ```
+
+   Your friend's policy needs the same rule for you.
+
+5. **Point your replication at `127.0.0.1`, port `2222`.** Then tag your NAS.
+
+</Steps>
+
+## Check it
+
+Run this on your NAS. It should print your friend's host key:
+
+```bash
+ssh-keyscan -p 2222 127.0.0.1 | ssh-keygen -lf -
+```
+
+Then run one replication **each way**. One direction working says nothing about the other.
+
+## Already sharing your NAS?
+
+The link can take over the identity your NAS has now. The IP and the share stay the same, so your friend
+changes nothing.
+
+<Steps>
+
+1. Stop Tailscale on the NAS.
+2. Copy its state folder into the link's `state` volume, then start the link.
+3. Give the NAS a new, empty state folder, log it in as a new machine, and tag it.
+
+</Steps>
+
+:::danger[Never run one identity twice]
+Two containers with the same state will fight over the connection. Check that the old one is stopped
+before you start the link, and keep the old state until a backup has worked in both directions.
+:::
+
+## What went wrong for us
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| Outgoing backups die after Tailscale restarts | `socat` is left on a network that no longer exists | The `while` loop above: `socat` exits, and Docker restarts it on the new one |
+| You approve the login, but the machine never connects | The container restarts about every 2 minutes until it's logged in, and each restart makes a new link | Open the newest link in the log right away |
+| "Machine has already been registered" | Tailnet Lock is on, and an earlier attempt used the same key | Start again with an empty `state` volume, then sign the new machine |
+| The friend's NAS doesn't answer a test machine | Their policy only allows the machine they know | Test through the link itself |
+| Port 22 answers, but every login fails | Tailscale's own SSH is on and has taken the port | Turn it off in the container, so your NAS's real SSH answers |
+
+## If you'd rather not run a link
+
+- **Leave your NAS untagged.** Simplest, but rules written for tags won't cover it. Turn off key expiry.
+- **Have your friend's NAS join your tailnet** with a tag you own. Then use a tag-to-tag rule. You now
+  manage their machine too.
+
+Next: [what to do when it all goes wrong →](/guides/disaster-recovery/)
