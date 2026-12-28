@@ -24,11 +24,9 @@ A fanless mini PC runs **Proxmox** (a hypervisor) on a **mirrored ZFS** pool —
 
 ## One box, or two?
 
-You do **not** need a rack, a NAS, and three Raspberry Pis to run a serious homelab. A modern mini PC with multiple NVMe slots has more than enough CPU, RAM, and fast storage for a household's worth of services — while drawing a few watts, making no noise, and fitting on a shelf. That's the simplest shape, and often all you need.
-
-Grow past a few TB, or want to stop compute and storage sharing one CPU, and the second shape is a **lean compute node beside a dedicated storage node** — cheap redundant bulk on HDDs, a strong CPU/GPU next to the media it serves, and the freedom to reboot one without downing the other. The [hardware guide](/guides/hardware/) lays both out side by side so you can pick.
-
-Either way, the tradeoff to design around is **blast radius**: on one box, when it's down everything's down; splitting into two shrinks that but adds a network path and a second machine to keep alive. Most of these guides are about keeping whichever shape you pick reboot-tolerant and its data recoverable.
+You don't need a rack. One mini PC with a few NVMe slots runs a household's services, silently, on a few
+watts. Add a separate storage node when you need tens of TB, or want one machine to stay up while the other
+restarts. The [hardware guide](/guides/hardware/) helps you pick.
 
 ## How to read these guides
 
@@ -41,7 +39,7 @@ They're ordered roughly in build order, but each stands alone:
 5. **[Single sign-on](/guides/auth/)** — one identity provider in front of everything.
 6. **[Secrets](/guides/secrets/)** — get credentials out of your config files.
 7. **[Storage & backups](/guides/backups/)** — the part people skip until it's too late.
-8. **[Offsite replication](/guides/offsite-replication/)** — swap encrypted backups with a friend, and [link the two NASes](/guides/offsite-tailscale/).
+8. **Offsite backups** — [encrypt them](/guides/offsite-encryption/), [swap them with a friend](/guides/offsite-replication/), and [link the two NASes](/guides/offsite-tailscale/).
 9. **[Disaster recovery](/guides/disaster-recovery/)** — rebuild from nothing, and prove you can.
 10. **[Monitoring](/guides/monitoring/)** — know it broke before a family member tells you.
 11. **[Media automation](/guides/media/)** — a library that doesn't fill the disk.

@@ -3,6 +3,8 @@ title: 'Networking: proxy & split-horizon DNS'
 description: Real HTTPS names for every service, resolved locally, private by default and public by exception.
 ---
 
+import Flow from '../../../components/Flow.astro';
+
 Four pieces work together so every service gets a clean `https://app.example.com` address that's fast at home, reachable anywhere, and exposed to the internet only when you choose:
 
 1. A **reverse proxy** terminates TLS and routes by hostname.
@@ -63,17 +65,35 @@ For the handful of services that must be public (a status page, something you sh
 
 ## The mental model
 
-```
-             ┌──────────── public visitor
-             │  (tunnel, selected hosts only)
-   internet ─┤
-             │  ┌───────── you, anywhere
-             └──┤  (mesh VPN → everything, private)
-                │
-   LAN device ──┴─→ local DNS (*.example.com → proxy IP, + ad-block)
-                        │
-                        └─→ reverse proxy (TLS) ─→ backend:port
-```
+<Flow
+	title="At home"
+	steps={[
+		{ name: 'Your device', note: 'local DNS gives the proxy IP' },
+		{ name: 'Reverse proxy', note: 'TLS, routing', side: 'yours' },
+		{ name: 'App' },
+	]}
+	arrows={['LAN', '']}
+/>
+
+<Flow
+	title="Away from home"
+	steps={[
+		{ name: 'Your phone', note: 'same names, same DNS' },
+		{ name: 'Reverse proxy', note: 'TLS, routing', side: 'yours' },
+		{ name: 'App' },
+	]}
+	arrows={['mesh VPN', '']}
+/>
+
+<Flow
+	title="Public, for the few hosts you choose"
+	steps={[
+		{ name: 'A visitor', note: 'public DNS' },
+		{ name: 'Reverse proxy', note: 'TLS, routing', side: 'yours' },
+		{ name: 'App' },
+	]}
+	arrows={['tunnel', '']}
+/>
 
 One domain, one proxy, one resolver. Names are identical whether you're on the couch, on cellular, or (for the chosen few) a stranger on the internet — the *path* differs, the address doesn't.
 

@@ -61,12 +61,13 @@ Sometimes. If you upgraded the backup drive for **headroom** (the old one still 
 
 ## When RAID *is* worth it
 
-After the three layers exist, a **mirror** earns its place for two things: **uptime** (survive a disk death without a restore) and **bit-rot protection** (ZFS self-heals silent corruption with a redundant copy). Both are real — just not substitutes for backups. See [Hardware](/guides/hardware/).
+Once those three layers exist, a [mirror](/guides/hardware/) earns its place: it survives a dead disk without a restore, and repairs
+silent corruption.
 
 ## Do the one thing everyone forgets
 
-**Test a restore.** An untested backup is a hope, not a backup. Restore something, confirm it works, then trust it.
+**Test a restore.** An untested backup is a hope. The [restore drill](/guides/disaster-recovery/#5-prove-it--a-backup-you-havent-restored-is-a-hypothesis) takes an evening.
 
-Next: [swapping encrypted backups with a friend →](/guides/offsite-replication/)
+Next: [encrypting backups before they leave home →](/guides/offsite-encryption/)
 
 [Proxmox Backup Server]: https://www.proxmox.com/en/proxmox-backup-server

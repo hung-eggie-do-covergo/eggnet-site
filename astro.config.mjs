@@ -42,6 +42,7 @@ export default defineConfig({
 					label: 'Reliability',
 					items: [
 						{ label: 'Storage & backups', slug: 'guides/backups' },
+						{ label: 'Encrypt backups at the source', slug: 'guides/offsite-encryption' },
 						{ label: 'Offsite ZFS replication', slug: 'guides/offsite-replication' },
 						{ label: 'Link two NASes over Tailscale', slug: 'guides/offsite-tailscale' },
 						{ label: 'Disaster recovery', slug: 'guides/disaster-recovery' },

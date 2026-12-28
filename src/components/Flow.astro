@@ -16,7 +16,7 @@ const { title, steps, arrows = [], blocked = false } = Astro.props;
 			<li>
 				{i > 0 && (
 					<span class="arrow">
-						<small>{arrows[i - 1]}</small>
+						{arrows[i - 1] && <small>{arrows[i - 1]}</small>}
 						<svg viewBox="0 0 48 12" aria-hidden="true"><path d="M2 6h42M39 1l5 5-5 5" /></svg>
 					</span>
 				)}

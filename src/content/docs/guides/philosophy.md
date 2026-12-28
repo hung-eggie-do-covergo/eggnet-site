@@ -13,11 +13,11 @@ That means picking the option with the biggest community and the most boring cha
 
 ## 2. Backups first, redundancy second
 
-**RAID is not a backup.** A mirror keeps you running when a disk dies; it does nothing against a fat-fingered delete, a bad update, ransomware, or the house flooding. Those are what actually lose data.
+[RAID is not a backup](/guides/backups/): it survives a dead disk, not a wrong delete, a bad update or a flood. So the order is
+**snapshots** → **a backup on separate media** → **an offsite copy**, and only then a mirror.
 
-So the order is: **snapshots** (free, local, instant undo) → **a backup on separate media** → **an offsite copy**. Only *then* is a mirror worth adding, for uptime and bit-rot protection. If you can only do one thing, back up. See [Storage & backups](/guides/backups/).
-
-Test restores, not just backups. A backup job that's been silently failing for three months is worse than no backup at all, because it buys you false confidence right up to the moment you need it. Pick a cadence — quarterly is fine — and actually restore something from cold storage. See [Disaster recovery](/guides/disaster-recovery/).
+And [test your restores](/guides/disaster-recovery/). A backup job that has failed silently for three months is worse than none,
+because you trusted it.
 
 ## 3. Default to consolidation, isolate on purpose
 

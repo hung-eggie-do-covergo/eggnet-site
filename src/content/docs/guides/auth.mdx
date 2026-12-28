@@ -3,15 +3,24 @@ title: Single sign-on with OIDC
 description: One self-hosted identity provider in front of every app, with group-based access.
 ---
 
+import Flow from '../../../components/Flow.astro';
+
 Per-app passwords don't scale past about three apps. The fix is a self-hosted **identity provider (IdP)** speaking **OpenID Connect (OIDC)**: log in once, and every app trusts that login. Add or remove a person in one place; groups decide who sees what.
 
 This lab uses [Pocket ID] (small, passkey-first, OIDC-only). [Authentik] and [Keycloak] are heavier alternatives with more features.
 
 ## How it fits together
 
-```
-you → app → "log in with <IdP>" → IdP (one login) → back to app, authenticated
-```
+<Flow
+	title="One login, trusted by every app"
+	steps={[
+		{ name: 'You', note: 'open an app' },
+		{ name: 'App', note: 'asks who you are' },
+		{ name: 'Identity provider', note: 'one login', side: 'yours' },
+		{ name: 'App', note: "you're in" },
+	]}
+	arrows={['', 'redirect', 'token']}
+/>
 
 Each app is registered as an **OIDC client** in the IdP with:
 
