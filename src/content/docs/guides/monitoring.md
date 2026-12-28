@@ -58,3 +58,5 @@ The web apps you already reach every day will announce their own failures. Spend
 ---
 
 That's the tour. Boring tools, wired carefully, watched quietly — a private cloud for a household that mostly just works, and tells you when it doesn't. Go build one.
+
+Optional extra: [a media library that doesn't fill the disk →](/guides/media/)

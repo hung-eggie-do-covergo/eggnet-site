@@ -67,6 +67,6 @@ After the three layers exist, a **mirror** earns its place for two things: **upt
 
 **Test a restore.** An untested backup is a hope, not a backup. Restore something, confirm it works, then trust it.
 
-Next: [knowing it broke before someone tells you →](/guides/monitoring/)
+Next: [swapping encrypted backups with a friend →](/guides/offsite-replication/)
 
 [Proxmox Backup Server]: https://www.proxmox.com/en/proxmox-backup-server

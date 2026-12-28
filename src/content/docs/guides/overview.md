@@ -41,6 +41,9 @@ They're ordered roughly in build order, but each stands alone:
 5. **[Single sign-on](/guides/auth/)** — one identity provider in front of everything.
 6. **[Secrets](/guides/secrets/)** — get credentials out of your config files.
 7. **[Storage & backups](/guides/backups/)** — the part people skip until it's too late.
-8. **[Monitoring](/guides/monitoring/)** — know it broke before a family member tells you.
+8. **[Offsite replication](/guides/offsite-replication/)** — swap encrypted backups with a friend, and [link the two NASes](/guides/offsite-tailscale/).
+9. **[Disaster recovery](/guides/disaster-recovery/)** — rebuild from nothing, and prove you can.
+10. **[Monitoring](/guides/monitoring/)** — know it broke before a family member tells you.
+11. **[Media automation](/guides/media/)** — a library that doesn't fill the disk.
 
 Nothing here is exotic. It's boring, well-worn tools wired together carefully — which is exactly what you want running your family's photos.

@@ -99,3 +99,5 @@ restored" with "my photos are safe."
 
 **Config as code, data as backups, secrets encrypted off-box, the key out-of-band — and restore-tested
 before you trust it.** Everything else is detail.
+
+Next: [knowing it broke before someone tells you →](/guides/monitoring/)
